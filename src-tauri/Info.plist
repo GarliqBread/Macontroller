@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>NSAccessibilityUsageDescription</key>
+    <string>macontroller needs Accessibility access to translate controller input into keyboard presses.</string>
+    <key>NSInputMonitoringUsageDescription</key>
+    <string>macontroller needs Input Monitoring access to read controller input.</string>
+</dict>
+</plist>
