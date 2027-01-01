@@ -8,8 +8,14 @@ fn main() {
     let obj = out_dir.join("gc_bridge.o");
     let lib = out_dir.join("libgc_bridge.a");
 
+    let arch = match env::var("CARGO_CFG_TARGET_ARCH").as_deref() {
+        Ok("aarch64") => "arm64",
+        _ => "x86_64",
+    };
     let status = Command::new("clang")
         .args([
+            "-arch",
+            arch,
             "-fobjc-arc",
             "-O2",
             "-Wall",

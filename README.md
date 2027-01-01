@@ -14,9 +14,16 @@ The window has artwork and button names for the Mojhon Rainbow 3, Xbox, DualSens
 DualShock 4 and Switch Pro controllers. Other controllers that macOS recognizes work too,
 and are shown as a Rainbow 3 unless you pick another model.
 
-## Requirements
+## Install
 
-- macOS 11.3 or later
+Download the `.dmg` from [Releases](https://github.com/GarliqBread/Macontroller/releases) and drag
+macontroller to Applications. It runs on Apple Silicon and Intel Macs with macOS 11.3 or later.
+
+The app isn't notarized by Apple, so macOS blocks it the first time. Open it once, then click
+**Open Anyway** in **System Settings → Privacy & Security**.
+
+## Build requirements
+
 - Xcode Command Line Tools: `xcode-select --install`
 - [Rust](https://rustup.rs), which installs the version in `rust-toolchain.toml` for you
 - Node.js 24 and Yarn 1
@@ -37,9 +44,8 @@ macOS only lets an app send key presses and mouse events once you allow it. Clic
 **Grant Accessibility** in the app, then turn on macontroller in
 **System Settings → Privacy & Security → Accessibility**.
 
-Builds are unsigned by default. macOS may ask for the permission again after each rebuild: if
-mappings stop working, remove macontroller from that list and add it back. To open an unsigned
-build from someone else, use **Open Anyway** in **Privacy & Security**.
+macOS may ask for the permission again after an update or rebuild. If mappings stop working, remove
+macontroller from that list and add it back.
 
 ## Settings
 
@@ -64,6 +70,10 @@ fallback. Before opening a pull request, run:
 yarn build && yarn test
 cd src-tauri && cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test
 ```
+
+To publish a version, update it in `package.json`, `src-tauri/Cargo.toml` and
+`src-tauri/tauri.conf.json`, then push a matching tag such as `v0.1.0`. GitHub Actions builds the
+`.dmg` and attaches it to a draft release.
 
 ## License
 

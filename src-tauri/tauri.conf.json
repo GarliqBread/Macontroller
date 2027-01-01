@@ -31,7 +31,8 @@
     "active": true,
     "targets": "all",
     "macOS": {
-      "minimumSystemVersion": "11.3"
+      "minimumSystemVersion": "11.3",
+      "signingIdentity": "-"
     },
     "icon": [
       "icons/32x32.png",
